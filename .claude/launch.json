@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lebensplaner",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/Xerex/AppData/Local/Temp/claude/C--Users-Xerex-Documents-GitHub-Lebensplaner/fa5e751f-da46-45f2-8ac9-f13f52c0845e/scratchpad/mock-server.mjs"],
+      "port": 8485,
+      "autoPort": true
+    }
+  ]
+}
