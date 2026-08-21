@@ -81,7 +81,7 @@ book_note_added, book_note_edited, book_note_toggled, book_note_removed, book_gu
 |---|---|
 | DOM-Helfer | `el()`, `svg()` (Anfang der Datei) |
 | Daten laden/speichern | `loadYearDoc`, `setDoc`, `setGlobal`, `setFrei`, `recordLog` |
-| Heute (Standard-Tab, Tages-Cockpit) | `renderHeute` — aggregiert Habits/Frei/Challenge/Dankbarkeit über bestehende Daten, keine eigenen Keys/Events |
+| Heute (Standard-Tab, Tages-Cockpit) | `renderHeute` — aggregiert Habits/Frei/Challenge/Dankbarkeit über bestehende Daten, keine eigenen Keys/Events. „Dein Wald“: 1 Baum pro Clean-Tag, rein abgeleitet aus `frei.log` (kein neues Feld) |
 | Dashboard (Radar, Scores) | `renderDashboard`, `buildRadar`, `updateScoreVisuals` |
 | Fokus & Ziele | `renderFokus` |
 | Freiheit & Kontrolle | `renderFrei` + `renderFreiTagebuch` / `renderFreiUrge` / `renderFreiGenerell` (enthält `renderFreiStats`: Heatmap/Sieg-Quote/Muster, rein lesend, speichert nichts) |

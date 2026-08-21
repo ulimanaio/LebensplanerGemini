@@ -204,6 +204,17 @@ main { max-width: 1180px; margin: 0 auto; padding: clamp(16px, 4vw, 32px) clamp(
 .heute-clean-badge.clean { color: #81C995; }
 .heute-clean-badge.fall { color: #FDD663; }
 .card.p24 .frei-checkin-row { margin-top: 14px; }
+.heute-wald-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.heute-wald-tree {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--inset); color: #81C995;
+}
+.heute-wald-more {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--inset); color: var(--mut); font-size: 12px; font-weight: 500;
+}
 .heute-challenge {
   display: block; width: 100%; text-align: left; cursor: pointer;
   border: 1px solid var(--border);
