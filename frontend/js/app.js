@@ -435,6 +435,9 @@ const SAVE_ICONS = {
   warn: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
 };
 
+// Baum-Icon für den "Wald" auf dem Heute-Tab — ein Baum pro Clean-Tag.
+const TREE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 12h3l-4 6h5v3M12 3l6 9h-3l4 6h-5"/></svg>';
+
 function updateSaveBtn() {
   const btn = refs.saveBtn;
   if (!btn) return;
@@ -720,6 +723,31 @@ function renderHeute() {
       ),
   );
 
+  // 3b) Wald — ein Baum pro Clean-Tag (guter Tag), wächst automatisch mit dem Frei-Log
+  const cleanDates = Object.keys(log).filter((d) => log[d] === 'clean').sort();
+  const treeCount = cleanDates.length;
+  const MAX_TREES_SHOWN = 40;
+  const waldCard = el('div', { class: 'card p24' },
+    el('div', { class: 'card-title' }, 'Dein Wald'),
+    treeCount === 0
+      ? el('div', { class: 'card-sub', style: 'margin-top:8px;' },
+        'Markiere einen Tag als „Clean“ — dafür pflanzt du deinen ersten Baum.')
+      : el('div', {},
+        el('div', { class: 'card-sub', style: 'margin-top:4px;margin-bottom:12px;' },
+          treeCount === 1 ? '1 Baum gepflanzt' : `${treeCount} Bäume gepflanzt`),
+        el('div', { class: 'heute-wald-grid' },
+          cleanDates.slice(-MAX_TREES_SHOWN).map((d) => {
+            const tree = el('span', { class: 'heute-wald-tree', title: d });
+            tree.innerHTML = TREE_ICON;
+            return tree;
+          }),
+          treeCount > MAX_TREES_SHOWN
+            ? el('span', { class: 'heute-wald-more' }, `+${treeCount - MAX_TREES_SHOWN}`)
+            : null,
+        ),
+      ),
+  );
+
   // 4) Aktuelle Challenge — die nächste offene in Reihenfolge (kein KW-Bezug)
   const weekCh = CHALLENGES.find((c) => c.id === currentChallengeId(g));
   const chState = weekCh && ((g.challenges || {})[weekCh.id] || { done: false });
@@ -762,7 +790,7 @@ function renderHeute() {
   );
 
   return el('div', { class: 'heute-stack' },
-    greetCard, habitsCard, cleanCard, challengeCard, bookCard, dankCard);
+    greetCard, habitsCard, cleanCard, waldCard, challengeCard, bookCard, dankCard);
 }
 
 function renderDashboard() {
